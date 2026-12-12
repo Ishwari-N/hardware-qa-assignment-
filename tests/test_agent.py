@@ -18,6 +18,19 @@ def test_no_unsubstantiated_first_response():
     assert agent.ask("How much RAM?").startswith(UNKNOWN)
 
 
+@pytest.mark.parametrize("arguments", [{}, {"arguments": None}, {"arguments": {"unit": "GiB"}}])
+def test_parameterless_tool_requests(arguments):
+    model = FakeLLM([
+        {"tool_calls": [{"function": {"name": "free", **arguments}}]},
+        {"content": "15.5 GiB usable (free)."},
+    ])
+    answer = Agent(model, FixtureSession(logging.getLogger())).ask("How much RAM?")
+    if arguments.get("arguments") is None:
+        assert answer == "15.5 GiB usable (free)."
+    else:
+        assert answer.startswith(UNKNOWN)
+
+
 def test_null_data():
     class EmptySession(ToolSession):
         def inspect(self, spec, args, result):
