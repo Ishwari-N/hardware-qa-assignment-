@@ -1,0 +1,8 @@
+Architecture: x86_64
+CPU(s): 8
+Model name: Example CPU
+Thread(s) per core: 2
+Core(s) per socket: 4
+Socket(s): 1
+Virtualization: VT-x
+L3 cache: 16 MiB (1 instance)

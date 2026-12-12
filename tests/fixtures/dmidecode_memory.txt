@@ -1,0 +1,20 @@
+# dmidecode 3.5
+Handle 0x0010, DMI type 16, 23 bytes
+Physical Memory Array
+	Use: System Memory
+	Maximum Capacity: 32 GB
+	Number Of Devices: 2
+Handle 0x0011, DMI type 17, 92 bytes
+Memory Device
+	Array Handle: 0x0010
+	Size: 16 GB
+	Locator: DIMM A
+	Type: DDR4
+	Speed: 3200 MT/s
+Handle 0x0012, DMI type 17, 92 bytes
+Memory Device
+	Array Handle: 0x0010
+	Size: No Module Installed
+	Locator: DIMM B
+	Type: Unknown
+	Speed: Unknown

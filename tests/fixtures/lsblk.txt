@@ -1,0 +1,1 @@
+{"blockdevices":[{"name":"nvme0n1","size":512110190592,"type":"disk","tran":"nvme","model":"Example SSD","mountpoint":null,"rota":false,"children":[{"name":"nvme0n1p1","size":512107020288,"type":"part","tran":null,"mountpoint":"/","rota":false}]}]}

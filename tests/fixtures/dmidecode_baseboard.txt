@@ -1,0 +1,5 @@
+Handle 0x0002, DMI type 2, 15 bytes
+Base Board Information
+	Manufacturer: Example OEM
+	Product Name: Example Board
+	Version: 1.0
