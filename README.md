@@ -10,8 +10,9 @@ From this directory, start Ollama on the same machine and make a tool-capable mo
 python3 cli.py --model YOUR_OLLAMA_MODEL
 ~~~
 
-For a first live check, try `ollama pull qwen3:4b` followed by
-`python3 cli.py --model qwen3:4b`. If Ollama is installed but its server is
+For a first live check, try `ollama pull qwen3:1.7b` followed by
+`python3 cli.py --model qwen3:1.7b`. This is the model used for the Colab smoke test.
+If Ollama is installed but its server is
 stopped, run `ollama serve` in a separate terminal. From the CLI, ask
 “How much RAM do I have?” and look for a `checking:` line followed by an
 answer that cites a tool. Then enter `/raw free` to compare its byte count
@@ -94,7 +95,7 @@ Ollama is the default. The adapter connects to `127.0.0.1:11434` without using a
 
 ## 8. Tradeoffs and decisions
 
-The cache includes errors and successful results for the life of the CLI session. Restart to refresh dynamic counters or detect changes after installing a utility. The tool layer merges command output and diagnostics into one capped excerpt. For known utility failures it sends the model the status and a short error, while keeping the raw diagnostics local. The root hint uses the shared `error` field to preserve a consistent typed result.
+The cache includes errors and successful results for the life of the CLI session. Restart to refresh dynamic counters or detect changes after installing a utility. The tool layer merges command output and diagnostics into one capped excerpt. For known utility failures it sends the model the status and a short error, while keeping the raw diagnostics local. The root hint uses the shared `error` field to preserve a consistent typed result. The Ollama adapter disables model thinking and allows up to 240 seconds for the HTTP response to accommodate slower local inference. The individual hardware commands retain their five-second timeout.
 
 ## 9. What I'd improve with more time
 
@@ -110,7 +111,9 @@ PYTHONPATH=. python3 tests/sample_questions.py
 
 The seven sample questions use FakeLLM and synthetic fixtures to exercise tool dispatch, follow-up history and expected facts. The pytest suite covers parser edge cases, validation, timeout and output-cap behavior with simulated subprocess calls, read-only refusal, missing results, the round limit, provider payloads with mocked HTTP, and the capture utility.
 
-All 44 tests passed on Windows with Python 3.12.10 and pytest 9.2.0. WSL returned access denied in the build session, the Docker Linux engine was unavailable, and no local Ollama endpoint was listening. Live Linux and Ollama verification remains pending, and the checked-in fixtures are synthetic.
+All 47 tests passed on Windows with Python 3.12.10 and pytest 9.2.0. The earlier 44-test suite also passed in Colab. In a live Colab smoke test, Ollama with `qwen3:1.7b` called `free`, cited it, and returned the same RAM total as `/raw free`. That run used a compatibility wrapper for empty tool arguments. The current agent includes that handling.
+
+The Colab run captured real output from `lscpu`, `free`, `lsblk`, `uname`, `meminfo`, `cpuinfo`, and `product_name`. Colab lacked `lspci` and `dmidecode`, so live GPU and firmware memory checks remain unverified. The checked-in fixtures are synthetic.
 
 To capture real output on the Linux machine, run:
 
