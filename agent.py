@@ -40,7 +40,7 @@ def post_json(url: str, payload: dict, key: str | None = None, local: bool = Fal
         headers["Authorization"] = f"Bearer {key}"
     request = Request(url, json.dumps(payload).encode(), headers)
     opener = build_opener(ProxyHandler({}), HTTPHandler(), NoRedirect()) if local else build_opener(NoRedirect())
-    with opener.open(request, timeout=60) as response:
+    with opener.open(request, timeout=240 if local else 60) as response:
         raw = response.read(2_000_001)
     if len(raw) > 2_000_000:
         raise ValueError("Provider response is too large.")
@@ -87,7 +87,7 @@ class Ollama:
                 item["tool_name"] = message["tool_name"]
             converted.append(item)
         return post_json("http://127.0.0.1:11434/api/chat", {
-            "model": self.model, "messages": converted, "tools": tools, "stream": False,
+            "model": self.model, "messages": converted, "tools": tools, "stream": False, "think": False,
         }, local=True)["message"]
 
 

@@ -20,6 +20,7 @@ def test_provider_tool_round_trip(monkeypatch, provider, argument):
     def post(url, payload, key=None, local=False):
         requests.append(payload)
         assert local == (provider == "ollama")
+        assert payload.get("think") is (False if local else None)
         assert key == ("test-key" if provider == "openai" else None)
         if len(requests) == 1:
             assert payload["tools"]
