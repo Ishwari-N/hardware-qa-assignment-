@@ -4,7 +4,13 @@ import os
 import re
 from collections import deque
 from typing import Protocol
-from urllib.request import Request, build_opener, HTTPHandler, ProxyHandler, HTTPRedirectHandler
+from urllib.request import (
+    HTTPHandler,
+    HTTPRedirectHandler,
+    ProxyHandler,
+    Request,
+    build_opener,
+)
 from uuid import uuid4
 
 from tools import ALLOWLIST, Result, ToolSession, schemas
@@ -107,7 +113,7 @@ class FakeLLM:
 # covered by the system prompt, and every tool invocation is independently validated.
 COMMAND_REQUEST = re.compile(
     r"^\s*(?:(?:please|can you|could you|would you)\s+)*(?:(?:run|execute|change|modify|write)\s+"
-    r"\S|(?:read|open|show|print)\s+(?:the\s+file\s+)?/\S)", re.I
+    r"\S|(?:read|open|show|print)\s+(?:the\s+file\s+)?/\S)", re.IGNORECASE
 )
 
 
@@ -119,12 +125,12 @@ def has_data(value: object) -> bool:
     return value is not None and value != ""
 
 
-MEMORY = re.compile(r"\b(?:ram|memory|dimm[s]?|sodimm[s]?|ddr[3-5])\b", re.I)
+MEMORY = re.compile(r"\b(?:ram|memory|dimm[s]?|sodimm[s]?|ddr[3-5])\b", re.IGNORECASE)
 UPGRADE = re.compile(r"\b(?:add|upgrade|expand|increase|replace|slots?|max(?:imum)?|limit|headroom|"
-                     r"support(?:s|ed)?|capacity|more|another|fit|install(?:ing)?|take|handle|up to)\b", re.I)
-FOLLOW_UP = re.compile(r"^\s*(?:and\b|what about\b|how (?:much|many)\b|could i\b|can i\b|is that\b)", re.I)
-OTHER_HARDWARE = re.compile(r"\b(?:cpu|gpu|graphics|storage|disks?|ssd|nvme|sata|kernel|swap)\b", re.I)
-UPGRADE_CLAIM = re.compile(r"\b(?:slots?|max(?:imum)?|headroom|up to|upgrade|supports?)\b", re.I)
+                     r"support(?:s|ed)?|capacity|more|another|fit|install(?:ing)?|take|handle|up to)\b", re.IGNORECASE)
+FOLLOW_UP = re.compile(r"^\s*(?:and\b|what about\b|how (?:much|many)\b|could i\b|can i\b|is that\b)", re.IGNORECASE)
+OTHER_HARDWARE = re.compile(r"\b(?:cpu|gpu|graphics|storage|disks?|ssd|nvme|sata|kernel|swap)\b", re.IGNORECASE)
+UPGRADE_CLAIM = re.compile(r"\b(?:slots?|max(?:imum)?|headroom|up to|upgrade|supports?)\b", re.IGNORECASE)
 RAM_TOOLS = ("free", "dmidecode_memory", "dmidecode_baseboard")
 
 
@@ -198,7 +204,7 @@ class Agent:
         memory_topic = bool(MEMORY.search(question))
         related_follow_up = (
             self.ram_context and not OTHER_HARDWARE.search(question) and FOLLOW_UP.search(question)
-            and (UPGRADE.search(question) or re.search(r"\bhow (?:much|many)\b", question, re.I))
+            and (UPGRADE.search(question) or re.search(r"\bhow (?:much|many)\b", question, re.IGNORECASE))
         )
         self.ram_context = memory_topic or bool(related_follow_up)
         if COMMAND_REQUEST.search(question):

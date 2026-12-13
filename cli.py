@@ -9,7 +9,6 @@ from pathlib import Path
 from agent import Agent, Ollama, OpenAI
 from tools import ALLOWLIST, ToolSession, availability, is_root
 
-
 HELP = "/help   /tools   /raw <tool> [device]   /quit"
 
 

@@ -109,6 +109,8 @@ python3 -m pytest
 PYTHONPATH=. python3 tests/sample_questions.py
 ~~~
 
+For an optional lint check, run `python3 -m pip install ruff==0.17.7` followed by `python3 -m ruff check .` from the repository root.
+
 The seven sample questions use FakeLLM and synthetic fixtures to exercise tool dispatch, follow-up history and expected facts. The pytest suite covers parser edge cases, validation, timeout and output-cap behavior with simulated subprocess calls, read-only refusal, missing results, the round limit, provider payloads with mocked HTTP, and the capture utility.
 
 All 47 tests passed on Windows with Python 3.12.10 and pytest 9.2.0. The earlier 44-test suite also passed in Colab. In a live Colab smoke test, Ollama with `qwen3:1.7b` called `free`, cited it, and returned the same RAM total as `/raw free`. That run used a compatibility wrapper for empty tool arguments. The current agent includes that handling.

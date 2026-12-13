@@ -6,9 +6,10 @@ import shutil
 import subprocess
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Literal, TypedDict
+from typing import Literal, TypedDict
 
 import parsers
 
@@ -112,7 +113,7 @@ def run_capped(argv: list[str]) -> tuple[int, bytes, bool]:
     try:
         process = subprocess.run(
             argv, stdin=subprocess.DEVNULL, stdout=write_fd, stderr=subprocess.STDOUT,
-            shell=False, timeout=TIMEOUT, env={"LC_ALL": "C", "PATH": TRUSTED_PATH},
+            shell=False, check=False, timeout=TIMEOUT, env={"LC_ALL": "C", "PATH": TRUSTED_PATH},
         )
     finally:
         os.close(write_fd)
@@ -176,7 +177,13 @@ class ToolSession:
         safe_name = name if isinstance(name, str) and name in ALLOWLIST else "<unknown>"
         safe_args = None
         cached = False
-        result: Result = dict(tool=safe_name, status="error", data=None, raw_excerpt=None, error=None)
+        result: Result = {
+            "tool": safe_name,
+            "status": "error",
+            "data": None,
+            "raw_excerpt": None,
+            "error": None,
+        }
         try:
             spec = validate(name, args)
             safe_args = args

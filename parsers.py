@@ -19,7 +19,7 @@ def size_bytes(value: str | int | None) -> int | None:
         return value if value >= 0 else None
     if not isinstance(value, str):
         return None
-    match = re.fullmatch(r"([0-9]{1,20}(?:\.[0-9]{1,10})?)\s*(B|[KMGTPE](?:i?B)?)", value or "", re.I)
+    match = re.fullmatch(r"([0-9]{1,20}(?:\.[0-9]{1,10})?)\s*(B|[KMGTPE](?:i?B)?)", value or "", re.IGNORECASE)
     if not match:
         return integer(value)
     number, unit = match.groups()
